@@ -1,0 +1,6 @@
+run: separate_keypoint_rcnn_224
+dataset: ikea_asm
+model: torchvision Keypoint R-CNN (ResNet-50 FPN, COCO init), 17 keypoints, 224 px squash
+epochs: 12
+seeds: [0, 1, 2]
+table: Table II (separate 224 px pose 44.2 ± 2.3 px)

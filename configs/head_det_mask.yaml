@@ -1,0 +1,9 @@
+run: new_det_mask_head
+dataset: ikea_asm (7,062 training keyframes, 644 held-out)
+features: frozen trunk taps P2-P5 (t=4)
+head: own small FPN + RPN/RoI box and mask head (7 parts + background)
+epochs: 12
+optimizer: AdamW lr 1e-4 weight decay 0.05, cosine
+batch_size: 2
+seeds: [0, 1, 2]
+table: Table II (new-head columns), Table III (new head, all levels)

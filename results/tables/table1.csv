@@ -1,0 +1,14 @@
+slot,original,new
+activity,MLP on class token,same head
+detection,3-stage cascade head on neck P2-P5 (56^2-7^2),RPN + RoI head with own FPN on backbone P2-P5
+masks,point-refinement on trunk P5 (7x7),mask branch of the RoI head on backbone P2-P5
+pose,heatmap on trunk P5 (7x7),heatmap on own FPN over backbone P2-P5
+
+setting,ikea_asm,industreal
+backbone,MViTv2-S,MViTv2-B
+activity_classes,32,75
+detection_classes,7,24
+slot_classes,7,11
+pose_output,17 keypoints,"head direction (forward, up)"
+input_channels,3 (RGB),9 (RGB repeated)
+camera_views,3 fixed,1 head-mounted

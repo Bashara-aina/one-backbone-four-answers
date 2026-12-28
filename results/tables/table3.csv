@@ -1,0 +1,7 @@
+head,box_ap_holdout_pct,box_ap_test_pct,pose_px_holdout,pose_px_test
+original_head_alone,"1.3, 1.7",–,68.2 ± 0.8,–
+wrong_pose_labels,–,–,194.0 ± 2.1,–
+new_head_all_levels,42.7,26.1,27.3,60.3
+new_head_coarsest_only,"6.6, 6.0",1.7,64.7,–
+new_head_behind_neck,0.0,0.0,371,–
+constant,–,0.0,162.4,171.5

@@ -1,0 +1,9 @@
+run: activity_only_stage1
+dataset: ikea_asm
+model: shared backbone with all task weights zeroed except activity
+steps: 15000
+optimizer: AdamW, lr 2e-4, weight decay 0.05, cosine to 0.1
+batch_size: 6
+mtl_loss: kendall on the activity term only
+seed: 0
+table: Table II ("separate 224 px" activity column, first seed)

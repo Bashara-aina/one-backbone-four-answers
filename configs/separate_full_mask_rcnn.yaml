@@ -1,0 +1,6 @@
+run: separate_mask_rcnn_full_size
+dataset: ikea_asm
+model: torchvision Mask R-CNN v2 (COCO init), 1333 px long side, 9 box / 8 mask classes
+selection: best validation box AP over epochs
+seeds: [0]
+table: Table II (separate full-size box 58.8 ± 1.0, mask 57.0 ± 0.6), pose 12.9 px (Keypoint R-CNN)

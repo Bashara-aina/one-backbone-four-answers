@@ -1,0 +1,8 @@
+run: coarsest_only_pose_head
+dataset: ikea_asm (7,062 training / 644 held-out keyframes)
+features: frozen tap P5 only (768 ch, 7x7)
+epochs: 12
+optimizer: AdamW lr 1e-4 weight decay 0.05, cosine
+batch_size: 8
+seeds: [0, 1, 2]
+table: Table III (new head, coarsest level only)

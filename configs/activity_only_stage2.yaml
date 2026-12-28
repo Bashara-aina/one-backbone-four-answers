@@ -1,0 +1,6 @@
+run: activity_only_stage2
+init: activity_only_stage1 final
+steps: 10000
+mtl_loss: fixed activity weight 1
+seed: 0 and 1
+table: Table II (activity-only models 63.0 and 62.3 %)

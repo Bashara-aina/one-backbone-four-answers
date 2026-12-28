@@ -1,0 +1,5 @@
+run: coarsest_only_det_mask_head
+same_as: new_det_mask_head
+change: RoIAlign reads the coarsest level (P5) only
+seeds: [0, 1]
+table: Table III (new head, coarsest level only)

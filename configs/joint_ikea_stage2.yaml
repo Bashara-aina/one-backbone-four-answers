@@ -1,0 +1,16 @@
+run: joint_ikea_stage2
+dataset: ikea_asm
+init: stage-1 final checkpoint
+steps: 25000 (continues 15000 -> 25000)
+optimizer: AdamW
+lr: 2e-4
+weight_decay: 0.05
+warmup_steps: 500
+lr_schedule: cosine to 0.1
+amp: bf16
+batch_size: 8
+mtl_loss: fixed weights activity 1 / segmentation 1 / detection 5 / pose 5
+det_loss: cascade detection loss (original)
+run_note: the corrected focal detection loss was not used for these runs
+seed: 0 and seed 1 (second full run)
+table: Table II (joint model and second-run columns)

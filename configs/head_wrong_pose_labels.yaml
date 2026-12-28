@@ -1,0 +1,5 @@
+run: original_pose_head_wrong_labels
+same_as: original_pose_head_alone
+change: 84.5 percent of the training keyframes have their height label multiplied by 0.5625
+seeds: [0, 1, 2]
+table: Table III (same, wrong pose labels, 194.0 ± 2.1 px)

@@ -1,0 +1,13 @@
+metric,seed_0,seed_2
+activity_pct,49.2,48.6
+activity_three_crop_pct,32.1,37.2
+map50_pct,45.7,59.0
+head_direction_deg,12.7,12.9
+step_head_pos,.40,.45
+step_head_f1,.17,.18
+step_head_delay_s,9.7,10.6
+steps_from_detection_pos,.36,.47
+steps_from_detection_f1,.45,.41
+steps_from_detection_delay_s,17.2,14.3
+constant_activity_pct,14.7,
+constant_direction_deg,14.2,

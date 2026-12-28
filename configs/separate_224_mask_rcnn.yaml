@@ -1,0 +1,8 @@
+run: separate_mask_rcnn_224
+dataset: ikea_asm
+model: torchvision Mask R-CNN v2 (ResNet-50 FPN, COCO init), 9 box / 8 mask classes, 224 px squash
+epochs: 12
+optimizer: SGD momentum 0.9, weight decay 1e-4, cosine, lr 1e-3
+batch_size: 1
+seeds: [0, 2]
+table: Table II (separate 224 px box AP 35.1, 37.4), Table III held-out masks

@@ -1,0 +1,13 @@
+/data/
+/caches/
+/logs/
+/runs/
+checkpoints/*.pth
+checkpoints/*.pt
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/

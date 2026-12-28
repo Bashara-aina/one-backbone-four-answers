@@ -1,0 +1,10 @@
+run: original_pose_head_alone
+dataset: ikea_asm (7,062 training keyframes, 644 held-out)
+features: frozen tap P5 only
+head: original HRNet-W32-lite pose head (fresh weights)
+loss: original pose loss (heatmap MSE, sigma 2 px, 14x14)
+epochs: 12
+optimizer: AdamW lr 1e-4 weight decay 0.05, cosine
+batch_size: 8
+seeds: [0, 1, 2]
+table: Table III (original head, trained alone, pose 68.2 ± 0.8 px)

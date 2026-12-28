@@ -1,0 +1,5 @@
+run: joint_industreal_seed2
+dataset: industreal
+model: same recipe as seed 0
+seed: 2
+table: Table IV (seed 2 column)

@@ -1,0 +1,7 @@
+system,activity_top1_pct,box_ap,mask_ap,pose_px,params_m,memory_mb,network_ms,end_to_end_ms
+final_model,"65.5 [62.2, 68.7]",26.1 ± 0.4,9.2 ± 0.1,60.3 ± 1.2,61.4,627 / 495,75 / 56,326 / 301
+joint_model,65.5,0.0,–,248.8,57.5,,,
+separate_224px,"63.0, 62.3","35.1, 37.4","47.3, 47.3 (held-out only)",44.2 ± 2.3,143.0,984 / 857,115 / 87,365 / 332
+separate_full,–,58.8 ± 1.0,57.0 ± 0.6,12.9,143.0,1231 / 1188,240 / 168,511 / 434
+constant,40.7,0.0,–,171.5,,,,
+second_run,64.5,25.9,9.1,51.1,,,,

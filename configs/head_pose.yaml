@@ -1,0 +1,9 @@
+run: new_pose_head
+dataset: ikea_asm (7,062 training keyframes, 644 held-out)
+features: frozen trunk taps P2-P5
+head: heatmap head (own small FPN), 17 keypoints, 112x112
+epochs: 12
+optimizer: AdamW lr 1e-4 weight decay 0.05, cosine
+batch_size: 8
+seeds: [0, 1, 2]
+table: Table II (pose column), Table III (new head, all levels)

@@ -1,0 +1,62 @@
+{
+ "head_slots": {
+  "activity": {
+   "original": "MLP on class token",
+   "new": "same head"
+  },
+  "detection": {
+   "original": "3-stage cascade head on neck P2-P5 (56^2-7^2)",
+   "new": "RPN + RoI head with own FPN on backbone P2-P5"
+  },
+  "masks": {
+   "original": "point-refinement on trunk P5 (7x7)",
+   "new": "mask branch of the RoI head on backbone P2-P5"
+  },
+  "pose": {
+   "original": "heatmap on trunk P5 (7x7)",
+   "new": "heatmap on own FPN over backbone P2-P5"
+  }
+ },
+ "settings": {
+  "backbone": {
+   "ikea_asm": "MViTv2-S",
+   "industreal": "MViTv2-B"
+  },
+  "activity_classes": {
+   "ikea_asm": 32,
+   "industreal": 75
+  },
+  "detection_classes": {
+   "ikea_asm": 7,
+   "industreal": 24
+  },
+  "slot_classes": {
+   "ikea_asm": 7,
+   "industreal": 11
+  },
+  "pose_output": {
+   "ikea_asm": "17 keypoints",
+   "industreal": "head direction (forward, up)"
+  },
+  "input_channels": {
+   "ikea_asm": "3 (RGB)",
+   "industreal": "9 (RGB repeated)"
+  },
+  "camera_views": {
+   "ikea_asm": "3 fixed",
+   "industreal": "1 head-mounted"
+  }
+ },
+ "parameter_counts": {
+  "backbone_mvitv2_s": 34228608,
+  "backbone_mvitv2_b": 51002976,
+  "neck_ikea": 14724110,
+  "new_detection_mask_head": 19885375,
+  "new_pose_head": 3586833,
+  "original_ikea_total": 57455490,
+  "final_ikea_total": 61409265,
+  "separate_full_total": 142992400,
+  "separate_224_total": 142992143,
+  "industreal_total": 78464063
+ }
+}

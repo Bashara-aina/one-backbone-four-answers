@@ -1,0 +1,10 @@
+run: joint_industreal_seed0
+dataset: industreal
+model: MViTv2-B backbone (9 channels, RGB repeated), four heads (activity, detection, step, direction)
+steps: recorded in the run log (the checkpoint is step 11000)
+optimizer: AdamW
+lr: 2e-4
+weight_decay: 0.05
+amp: bf16
+batch: 2 label-segment + 6 frame samples
+table: Table IV (seed 0 column)

@@ -1,0 +1,8 @@
+run: head_behind_the_neck
+dataset: ikea_asm (7,062 training keyframes, 644 held-out)
+features: frozen neck (BiFPN) outputs P2-P5
+head: RPN + RoI box and mask head
+epochs: 12
+batch_size: 2
+seeds: [0]
+table: Table III (new head behind the neck, box AP 0.0)

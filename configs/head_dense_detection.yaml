@@ -1,0 +1,9 @@
+run: dense_detection_head_on_frozen_taps
+dataset: ikea_asm (7,062 training keyframes, 644 held-out)
+features: frozen trunk taps; original cascade detection head (fresh weights) + own small FPN
+epochs: 12
+optimizer: AdamW lr 1e-4 weight decay 0.05, cosine
+batch_size: 2
+targets: real keyframes (1920 px boxes, 0-based labels)
+seeds: [0, 1]
+table: Table III (original head, trained alone, box AP held-out 1.3, 1.7)
