@@ -48,6 +48,7 @@ The main commands are listed below. `python3 scripts/evaluate.py --help`, `scrip
 - Constant baselines: `python3 scripts/evaluate.py --task constant --constant-kind pose --population heldout` (also `activity` and `detection_masks`).
 - Head training on frozen features: `python3 scripts/train_head.py --head det_mask --seed 0 --features data/features --out runs/head` (`scripts/extract_features.py` writes the feature cache).
 - Joint training: `python3 scripts/train_joint.py --config configs/joint_ikea_stage1.yaml`; parameters: `python3 scripts/measure_cost.py --system final`.
+- IndustReal joint training: `python3 scripts/train_joint.py --dataset industreal --out runs/industreal_joint` (the options are in `src/assembly_mtl/training/industreal_joint.py`; the model is `src/assembly_mtl/models/industreal_model.py`).
 
 The part-mask AP in Table II uses the corrected mask rule (`mask > 0.5` on the probabilities) and is read from `results/raw/check_masks_test.json`: run 1 seeds 0-2 reach 20.4 ± 0.3 and run 2 reaches 20.0. The earlier 9.2 and 9.1 values came from a second sigmoid on the probabilities and are replaced. The held-out mask AP of the new head under the same rule is 31.0 ± 0.4, and the separate 224 px models reach 35.1 and 35.2.
 
@@ -74,8 +75,8 @@ The new heads and all reported scores use the correct pose scale, the correct ma
 
 ## Not included
 
-The IndustReal model code and weights are not included yet, because the licence of its detection head is being checked. Its results, split lists and settings are kept, and the IndustReal seed 1 run was stopped at 30% by a rule set in advance. Also not included: training code for the separate 224 px and full-size models, evaluation of the full-size separate models, dense-head training, the diagnostic scripts and the timing harness (their results are in `results/raw/`). The held-out recordings are held out from head training only, because the frozen backbone was trained on recordings that include them. Some checks were run once, and the test sets were read once.
+The IndustReal model code is included under the AGPL-3.0 licence (see `NOTICE` and `LICENSE-AGPL-3.0.txt`); its weights are attached to the v1.0.0 release. Its results, split lists and settings are kept, and the IndustReal seed 1 run was stopped at 30% by a rule set in advance. Also not included: training code for the separate 224 px and full-size models, evaluation of the full-size separate models, dense-head training, the diagnostic scripts and the timing harness (their results are in `results/raw/`). The held-out recordings are held out from head training only, because the frozen backbone was trained on recordings that include them. Some checks were run once, and the test sets were read once.
 
 ## Licence and citation
 
-The code is released under the Apache License 2.0 (`LICENSE`). Weights trained on IKEA ASM are licensed CC BY-NC 4.0, as required by the IKEA ASM dataset licence; weights trained on IndustReal are Apache-2.0. Third-party sources are listed in `NOTICE`. Citation metadata is in `CITATION.cff`; the author list and DOI will be added after publication.
+The code is released under the Apache License 2.0 (`LICENSE`), except the IndustReal model and training files listed in `NOTICE`, which are released under AGPL-3.0 (`LICENSE-AGPL-3.0.txt`). Weights trained on IKEA ASM are licensed CC BY-NC 4.0, as required by the IKEA ASM dataset licence; weights trained on IndustReal are Apache-2.0. Third-party sources are listed in `NOTICE`. Citation metadata is in `CITATION.cff`; the author list and DOI will be added after publication.

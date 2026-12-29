@@ -31,6 +31,10 @@ References for the architectures implemented in this repository
   PointRend: Kirillov, Wu, He et al., CVPR 2020, doi:10.1109/CVPR42600.2020.00982.
   HRNet: Sun, Xiao, Liu et al., CVPR 2019, doi:10.1109/CVPR.2019.00584.
   EfficientDet/BiFPN: Tan, Pang, Le, CVPR 2020, doi:10.1109/CVPR42600.2020.01079.
-  Ultralytics YOLOv8, https://github.com/ultralytics/ultralytics, AGPL-3.0. No
-  Ultralytics code is included in this repository. The IndustReal detection head is
-  left out while its licence is being checked.
+  Ultralytics YOLOv8, https://github.com/ultralytics/ultralytics, AGPL-3.0. The
+  IndustReal model code (src/assembly_mtl/models/industreal_model.py,
+  industreal_build.py, mvitv2_b_backbone.py, psr_transition.py, yolov8_det_head.py,
+  asff.py, src/assembly_mtl/losses/industreal_losses.py and
+  src/assembly_mtl/training/industreal_joint.py) includes a YOLOv8-style detection
+  head and is released under AGPL-3.0 (LICENSE-AGPL-3.0.txt); the rest of the
+  repository stays under Apache-2.0.
