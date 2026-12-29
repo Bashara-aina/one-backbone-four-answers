@@ -53,7 +53,7 @@ The part-mask AP in Table II uses the corrected mask rule (`mask > 0.5` on the p
 
 ## Checkpoints
 
-The weight files are not stored in git. `checkpoints/MANIFEST.csv` lists every file with its seed, size, parameter count, licence, SHA-256 and the table row it belongs to. The files are attached to the v1.0.0 release.
+The weight files are not stored in git. `checkpoints/MANIFEST.csv` lists every file with its seed, size, parameter count, licence, SHA-256 and the table row it belongs to. The files are attached to the v1.0.0 release, and `python3 scripts/download_checkpoints.py joint_model_seed0.pth` downloads one of them and checks its SHA-256.
 
 ## Known issues in the original training
 
