@@ -1,0 +1,91 @@
+% Architecture figure, AAIML 2027 camera-ready (Fig. 1, single column, 252 pt).
+% Data: inbox/AAIML_CR_V102/fig2_inputs.json ("params", "params_S1_prime", "heads").
+% Compile: pdflatex architecture.tex  ->  architecture.pdf (standalone, ~252 pt wide).
+%
+% Parameter counts quoted in the figure (fig2_inputs.json):
+%   trunk 34,228,608 (34.2 M), BiFPN 14,724,110 (14.7 M), accepted det 1,937,472 (1.9 M),
+%   act 3,708,449 (3.7 M), seg 2,320,450 (2.3 M), pose 536,401 (0.5 M)
+%   accepted total 57,455,490 = 57.5 M
+%   new det/mask 19,885,375 (19.9 M), new pose 3,586,833 (3.6 M)
+%   new total (trunk+act+new) 61,409,265 = 61.4 M
+% Head inputs (fig2_inputs.json "heads"):
+%   ACT: class token; SEG: trunk P5; POSE: trunk P5; DET: BiFPN P2-P5;
+%   new DET/mask and POSE: trunk taps P2-P5 at t=4 (own small FPN), no BiFPN.
+% Colour-blind-safe accents (Okabe-Ito); fills also separable in greyscale.
+\documentclass[border=2pt]{standalone}
+\usepackage{times}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning, calc, arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+    x=1pt, y=1pt,
+    font=\rmfamily\footnotesize,
+    >={Stealth[length=3.4pt, width=2.8pt]},
+    flow/.style={draw=figInk!85, line width=0.7pt, ->},
+    rflow/.style={draw=figInk!45, line width=0.65pt, dashed, ->},
+    blk/.style={draw=figInk!70, line width=0.65pt, rounded corners=1.4pt, align=center, inner sep=1.8pt},
+    head/.style={blk, fill=white, minimum width=80pt, minimum height=21pt, anchor=center},
+    old/.style={blk, fill=figHeadBg, dashed, text=figInk!65, minimum width=80pt, minimum height=21pt, anchor=center},
+    new/.style={blk, fill=figNew, minimum width=80pt, minimum height=21pt, anchor=center},
+    lab/.style={font=\rmfamily\footnotesize, text=figInk!80, inner sep=1.2pt},
+    grp/.style={font=\rmfamily\footnotesize\bfseries, text=figInk!85, anchor=north west, inner sep=0pt},
+    key/.style={font=\rmfamily\footnotesize, text=figInk!80, anchor=west, inner sep=0pt},
+    legend/.style={draw=figInk!70, line width=0.6pt},
+  ]
+\definecolor{figInk}{HTML}{1E2A33}
+\definecolor{figTrunkBg}{HTML}{EEF3F8}
+\definecolor{figHeadBg}{HTML}{F4F4F2}
+\definecolor{figTrunk}{HTML}{CFE0EE}
+\definecolor{figNeck}{HTML}{E2ECF5}
+\definecolor{figNew}{HTML}{FBE7CC}
+
+% ---------------- group backgrounds ----------------
+\fill[figTrunkBg, rounded corners=3pt] (40,16) rectangle (108,196);
+\node[grp] at (44,193) {Shared backbone};
+\fill[figHeadBg, rounded corners=3pt] (150,80) rectangle (248,196);
+\node[grp] at (154,193) {Original heads};
+\fill[figNew!55, rounded corners=3pt] (150,14) rectangle (248,77);
+\node[grp] at (154,74.5) {New heads};
+
+% ---------------- input and backbone ----------------
+\node[blk, fill=white, minimum width=36pt, minimum height=36pt, anchor=center]
+  (clip) at (18,150) {\textbf{Clip}\\16 frames\\224\,px};
+\node[blk, fill=figTrunk, minimum width=52pt, minimum height=156pt, anchor=center]
+  (bb) at (72,102) {\textbf{MViTv2-S}\\[1pt] 16 blocks\\[3pt] 34.2\,M};
+\draw[flow] (clip.east) -- (clip.east -| bb.west);
+
+% ---------------- accepted heads ----------------
+\node[head] (aACT)  at (198,171) {\textbf{ACT} 3.7\,M\\activity};
+\node[old]  (aSEG)  at (198,145) {\textbf{SEG} 2.3\,M\\activity label};
+\node[old]  (aDET)  at (198,119) {\textbf{DET} 1.9\,M\\boxes};
+\node[old]  (aPOSE) at (198,93)  {\textbf{POSE} 0.5\,M\\keypoints};
+\node[blk, fill=figHeadBg, dashed, text=figInk!65, minimum width=38pt, minimum height=20pt, anchor=center]
+  (bifpn) at (123,119) {\textbf{BiFPN}\\14.7\,M};
+
+% ---------------- new heads ----------------
+\node[new] (nDET)  at (198,52.5) {\textbf{DET/mask} 19.9\,M\\boxes + masks};
+\node[new] (nPOSE) at (198,27) {\textbf{POSE} 3.6\,M\\keypoints};
+
+% ---------------- arrows ----------------
+\draw[flow] (bb.east |- aACT.west) -- node[lab, above, pos=0.5] {token} (aACT.west);
+\draw[rflow] (bb.east |- aSEG.west) -- node[lab, above, pos=0.5] {P5} (aSEG.west);
+\draw[rflow] (bb.east |- aPOSE.west) -- node[lab, above, pos=0.5] {P5} (aPOSE.west);
+\draw[rflow] (bb.east |- bifpn.west) -- (bifpn.west);
+\draw[rflow] (bifpn.east) -- (aDET.west);
+
+\draw[flow] (bb.east |- nDET.west) -- node[lab, above, pos=0.55] {P2--P5} (nDET.west);
+\draw[flow] (bb.east |- nPOSE.west) -- node[lab, below, pos=0.55] {P2--P5} (nPOSE.west);
+
+% ---------------- legend ----------------
+\draw[fill=figTrunk, legend] (0,-7) rectangle ++(8,7);
+\node[key] at (10,-3.5) {backbone};
+\draw[fill=figNew, legend] (62,-7) rectangle ++(8,7);
+\node[key] at (72,-3.5) {trained, new};
+\draw[fill=white, legend] (130,-7) rectangle ++(8,7);
+\node[key] at (140,-3.5) {kept};
+\draw[fill=figHeadBg, dashed, legend] (164,-7) rectangle ++(8,7);
+\node[key] at (174,-3.5) {replaced or removed};
+\node[key, anchor=north west] at (0,-12) {57.5\,M original heads; 61.4\,M with the new heads (backbone frozen, no BiFPN).};
+\end{tikzpicture}
+\end{document}
