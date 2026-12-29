@@ -22,6 +22,8 @@ Datasets
   https://github.com/TimSchoonbeek/IndustReal. The repository and dataset are licensed
   Apache-2.0. No data files or third-party code are included. The official procedure
   step recognition scorer is used externally and is not copied here.
+  The IKEA ASM benchmark (https://ikeaasm.github.io/), MIT code licence; the activity
+  and pose metrics follow its official evaluation rules.
 
 References for the architectures implemented in this repository
   MViTv2: Li, Wu, Fan et al., CVPR 2022, doi:10.1109/CVPR52688.2022.00476.
@@ -29,7 +31,6 @@ References for the architectures implemented in this repository
   PointRend: Kirillov, Wu, He et al., CVPR 2020, doi:10.1109/CVPR42600.2020.00982.
   HRNet: Sun, Xiao, Liu et al., CVPR 2019, doi:10.1109/CVPR.2019.00584.
   EfficientDet/BiFPN: Tan, Pang, Le, CVPR 2020, doi:10.1109/CVPR42600.2020.01079.
-  Ultralytics YOLOv8, https://github.com/ultralytics/ultralytics, AGPL-3.0. The
-  YOLOv8-style detection head in src/assembly_mtl/models/yolov8_det_head.py is an
-  independent implementation of the published anchor-free distributional head design.
-  The Ultralytics training loss is not included in this repository.
+  Ultralytics YOLOv8, https://github.com/ultralytics/ultralytics, AGPL-3.0. No
+  Ultralytics code is included in this repository. The IndustReal detection head is
+  left out while its licence is being checked.
