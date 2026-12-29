@@ -1,0 +1,15 @@
+{
+ "cell": "real",
+ "seed": 0,
+ "epochs": 12,
+ "lr": 0.0001,
+ "train": 7062,
+ "hold20": 644,
+ "n_pred": 48860,
+ "hold20_ap": 0.014979825483794163,
+ "hold20_ap50_pct": 6.663370254073866,
+ "elapsed_s": 9883.1,
+ "ckpt": "e8_real_seed0.pth",
+ "targets": "real keyframes (7,062 train), 1920-px boxes, labels 0-based",
+ "note": "cascade head with small FPN on frozen trunk taps; boxes in 1920 px and 0-based labels (the earlier run used 224-space boxes and 1..7 labels)"
+}

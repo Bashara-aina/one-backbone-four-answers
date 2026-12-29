@@ -1,0 +1,281 @@
+{
+ "mode": "held-out training recordings",
+ "limit": 0,
+ "summary_mean_sd": {
+  "new_head": {
+   "box_ap": [
+    42.68,
+    0.2
+   ],
+   "box_ap50": [
+    72.35,
+    0.41
+   ],
+   "mask_old_rule_224px_ap": [
+    22.07,
+    0.46
+   ],
+   "mask_old_rule_224px_ap50": [
+    58.53,
+    0.56
+   ],
+   "mask_old_rule_1920px_ap": [
+    11.95,
+    0.27
+   ],
+   "mask_old_rule_1920px_ap50": [
+    38.19,
+    0.81
+   ],
+   "mask_fixed_rule_224px_ap": [
+    40.71,
+    0.45
+   ],
+   "mask_fixed_rule_224px_ap50": [
+    70.94,
+    0.48
+   ],
+   "mask_fixed_rule_1920px_ap": [
+    31.02,
+    0.43
+   ],
+   "mask_fixed_rule_1920px_ap50": [
+    61.42,
+    0.69
+   ]
+  },
+  "separate_224px": {
+   "box_ap": [
+    53.23,
+    0.32
+   ],
+   "box_ap50": [
+    76.53,
+    0.37
+   ],
+   "mask_old_rule_224px_ap": [
+    22.62,
+    0.46
+   ],
+   "mask_old_rule_224px_ap50": [
+    59.03,
+    1.45
+   ],
+   "mask_old_rule_1920px_ap": [
+    12.09,
+    0.13
+   ],
+   "mask_old_rule_1920px_ap50": [
+    41.02,
+    1.1
+   ],
+   "mask_fixed_rule_224px_ap": [
+    47.31,
+    0.04
+   ],
+   "mask_fixed_rule_224px_ap50": [
+    75.88,
+    0.35
+   ],
+   "mask_fixed_rule_1920px_ap": [
+    35.12,
+    0.04
+   ],
+   "mask_fixed_rule_1920px_ap50": [
+    67.0,
+    0.25
+   ]
+  }
+ },
+ "models": {
+  "new_head_seed0": {
+   "box": {
+    "ap": 42.48,
+    "ap50": 72.26,
+    "ap75": 45.56,
+    "n_pred": 8406
+   },
+   "mask_probability_range": [
+    0.0,
+    1.0
+   ],
+   "mask_old_rule_224px": {
+    "ap": 22.15,
+    "ap50": 58.83,
+    "ap75": 12.59,
+    "n_pred": 8406
+   },
+   "mask_old_rule_1920px": {
+    "ap": 11.92,
+    "ap50": 38.76,
+    "ap75": 3.61,
+    "n_pred": 8406
+   },
+   "mask_fixed_rule_224px": {
+    "ap": 40.4,
+    "ap50": 70.55,
+    "ap75": 41.12,
+    "n_pred": 8405
+   },
+   "mask_fixed_rule_1920px": {
+    "ap": 30.75,
+    "ap50": 61.47,
+    "ap75": 28.86,
+    "n_pred": 8405
+   },
+   "seconds": 284
+  },
+  "new_head_seed1": {
+   "box": {
+    "ap": 42.87,
+    "ap50": 71.99,
+    "ap75": 46.42,
+    "n_pred": 8277
+   },
+   "mask_probability_range": [
+    0.0,
+    1.0
+   ],
+   "mask_old_rule_224px": {
+    "ap": 21.57,
+    "ap50": 57.89,
+    "ap75": 11.78,
+    "n_pred": 8277
+   },
+   "mask_old_rule_1920px": {
+    "ap": 11.69,
+    "ap50": 37.26,
+    "ap75": 3.59,
+    "n_pred": 8277
+   },
+   "mask_fixed_rule_224px": {
+    "ap": 40.5,
+    "ap50": 70.78,
+    "ap75": 40.77,
+    "n_pred": 8274
+   },
+   "mask_fixed_rule_1920px": {
+    "ap": 30.79,
+    "ap50": 60.7,
+    "ap75": 28.67,
+    "n_pred": 8274
+   },
+   "seconds": 114
+  },
+  "new_head_seed2": {
+   "box": {
+    "ap": 42.7,
+    "ap50": 72.79,
+    "ap75": 46.23,
+    "n_pred": 8235
+   },
+   "mask_probability_range": [
+    0.0,
+    1.0
+   ],
+   "mask_old_rule_224px": {
+    "ap": 22.48,
+    "ap50": 58.88,
+    "ap75": 13.56,
+    "n_pred": 8235
+   },
+   "mask_old_rule_1920px": {
+    "ap": 12.23,
+    "ap50": 38.54,
+    "ap75": 4.42,
+    "n_pred": 8235
+   },
+   "mask_fixed_rule_224px": {
+    "ap": 41.23,
+    "ap50": 71.48,
+    "ap75": 42.87,
+    "n_pred": 8231
+   },
+   "mask_fixed_rule_1920px": {
+    "ap": 31.52,
+    "ap50": 62.08,
+    "ap75": 30.24,
+    "n_pred": 8231
+   },
+   "seconds": 114
+  },
+  "separate_224px_seed0": {
+   "box": {
+    "ap": 53.01,
+    "ap50": 76.27,
+    "ap75": 59.46,
+    "n_pred": 4936
+   },
+   "mask_probability_range": [
+    0.0,
+    1.0
+   ],
+   "mask_old_rule_224px": {
+    "ap": 22.3,
+    "ap50": 58.01,
+    "ap75": 12.57,
+    "n_pred": 4936
+   },
+   "mask_old_rule_1920px": {
+    "ap": 11.99,
+    "ap50": 40.24,
+    "ap75": 2.97,
+    "n_pred": 4936
+   },
+   "mask_fixed_rule_224px": {
+    "ap": 47.28,
+    "ap50": 75.64,
+    "ap75": 50.51,
+    "n_pred": 4936
+   },
+   "mask_fixed_rule_1920px": {
+    "ap": 35.09,
+    "ap50": 67.17,
+    "ap75": 33.57,
+    "n_pred": 4936
+   },
+   "seconds": 181
+  },
+  "separate_224px_seed2": {
+   "box": {
+    "ap": 53.46,
+    "ap50": 76.8,
+    "ap75": 59.25,
+    "n_pred": 4911
+   },
+   "mask_probability_range": [
+    0.0,
+    1.0
+   ],
+   "mask_old_rule_224px": {
+    "ap": 22.95,
+    "ap50": 60.06,
+    "ap75": 12.33,
+    "n_pred": 4911
+   },
+   "mask_old_rule_1920px": {
+    "ap": 12.18,
+    "ap50": 41.8,
+    "ap75": 2.83,
+    "n_pred": 4911
+   },
+   "mask_fixed_rule_224px": {
+    "ap": 47.34,
+    "ap50": 76.13,
+    "ap75": 50.4,
+    "n_pred": 4908
+   },
+   "mask_fixed_rule_1920px": {
+    "ap": 35.15,
+    "ap50": 66.82,
+    "ap75": 34.3,
+    "n_pred": 4908
+   },
+   "seconds": 89
+  },
+  "coarsest_level_seed0": {
+   "skipped": "AttributeError: module 'e7_p5_only' has no attribute 'build'",
+   "seconds": 0
+  }
+ }
+}

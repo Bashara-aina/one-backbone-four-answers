@@ -1,0 +1,23 @@
+{
+ "cell": "other_backbone_activity_only_seed0",
+ "model_desc": "small FPN and Mask R-CNN head on the taps of the activity-only seed 0 trunk",
+ "trunk": "activity-only seed 0 trunk",
+ "population": "3635 manual test keyframes, 1920 px, 7 part classes",
+ "box": {
+  "ap": 0.2557229478989584,
+  "ap50": 0.5058245567192428,
+  "ap75": 0.23659662168005205,
+  "n_pred": 67808,
+  "n_gt": 19220
+ },
+ "segm": {
+  "ap": 0.094209925994802,
+  "ap50": 0.2788815740283258,
+  "ap75": 0.034191530806011165,
+  "n_pred": 67808
+ },
+ "n_keyframes": 3635,
+ "scorer": "pycocotools 2.0.11 bbox/segm on test_manual_coco_format_with_part_id.json; masks full-res RLE (224 mask bilinear upsampled to 1920x1080)",
+ "elapsed_s": 1814.4,
+ "test_read": true
+}

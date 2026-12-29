@@ -1,0 +1,209 @@
+{
+ "population": "IKEA ASM TRAINING clips, dev3, 16 frames, middle frame is a real box key frame",
+ "n_clips": 1182,
+ "labels_in_gt": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "top_class_score_median": {
+  "run1": 0.4292876720428467,
+  "run2": 0.007415548898279667
+ },
+ "runs": {
+  "run1": "joint_model_seed0.pth",
+  "run2": "joint_model_seed1.pth"
+ },
+ "results": {
+  "run1": {
+   "old_decoder": {
+    "thr_0.05": {
+     "class_aware": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 13416,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 13416,
+      "n_gt": 6458
+     }
+    },
+    "thr_0.001": {
+     "class_aware": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 138256,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 138256,
+      "n_gt": 6458
+     }
+    }
+   },
+   "matched_decoder": {
+    "thr_0.05": {
+     "class_aware": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 13084,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 13084,
+      "n_gt": 6458
+     }
+    },
+    "thr_0.001": {
+     "class_aware": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 138400,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 138400,
+      "n_gt": 6458
+     }
+    }
+   }
+  },
+  "run2": {
+   "old_decoder": {
+    "thr_0.05": {
+     "class_aware": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 0,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 0,
+      "n_gt": 6458
+     }
+    },
+    "thr_0.001": {
+     "class_aware": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 545322,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 545322,
+      "n_gt": 6458
+     }
+    }
+   },
+   "matched_decoder": {
+    "thr_0.05": {
+     "class_aware": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 0,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 0,
+      "n_gt": 6458
+     }
+    },
+    "thr_0.001": {
+     "class_aware": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 362254,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 362254,
+      "n_gt": 6458
+     }
+    }
+   }
+  },
+  "control_perfect_v1_head": {
+   "old_decoder": {
+    "thr_0.05": {
+     "class_aware": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 7666,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 7666,
+      "n_gt": 6458
+     }
+    },
+    "thr_0.001": {
+     "class_aware": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 7666,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 0.0,
+      "ap50": 0.0,
+      "n_pred": 7666,
+      "n_gt": 6458
+     }
+    }
+   },
+   "matched_decoder": {
+    "thr_0.05": {
+     "class_aware": {
+      "ap": 74.66,
+      "ap50": 74.96,
+      "n_pred": 7666,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 84.87,
+      "ap50": 84.96,
+      "n_pred": 7666,
+      "n_gt": 6458
+     }
+    },
+    "thr_0.001": {
+     "class_aware": {
+      "ap": 74.66,
+      "ap50": 74.96,
+      "n_pred": 7666,
+      "n_gt": 6458
+     },
+     "class_agnostic": {
+      "ap": 84.87,
+      "ap50": 84.96,
+      "n_pred": 7666,
+      "n_gt": 6458
+     }
+    }
+   }
+  }
+ }
+}

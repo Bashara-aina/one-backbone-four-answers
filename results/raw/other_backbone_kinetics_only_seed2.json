@@ -1,0 +1,23 @@
+{
+ "cell": "other_backbone_kinetics_only_seed2",
+ "model_desc": "small FPN and Mask R-CNN head on the taps of a fresh MViTv2-S backbone with Kinetics-400 initial weights",
+ "trunk": "fresh MViTv2-S backbone, Kinetics-400 initial weights, no checkpoint loaded",
+ "population": "3635 manual test keyframes, 1920 px, 7 part classes",
+ "box": {
+  "ap": 0.2487385624321939,
+  "ap50": 0.4610722119017284,
+  "ap75": 0.2514878944685619,
+  "n_pred": 70118,
+  "n_gt": 19220
+ },
+ "segm": {
+  "ap": 0.08916645651684564,
+  "ap50": 0.2645774123342474,
+  "ap75": 0.025913341118845672,
+  "n_pred": 70118
+ },
+ "n_keyframes": 3635,
+ "scorer": "pycocotools 2.0.11 bbox/segm on test_manual_coco_format_with_part_id.json; masks full-res RLE (224 mask bilinear upsampled to 1920x1080)",
+ "elapsed_s": 2449.5,
+ "test_read": true
+}

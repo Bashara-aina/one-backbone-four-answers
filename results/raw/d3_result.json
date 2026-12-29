@@ -1,0 +1,17 @@
+{
+ "model": "Mask R-CNN ResNet-50 FPN at 224 px",
+ "population": "644 hold20 keyframes",
+ "scorer": "masks rasterised at 224 px (ground-truth polygon rasterised, prediction > 0.5), pycocotools segm, 7 part classes",
+ "n_gt": 3477,
+ "seeds": {
+  "0": {
+   "seed": 0,
+   "ckpt": "e10_r50_224_seed0.pth",
+   "n_pred": 4643,
+   "hold20_mask_ap": 0.49578856612674965,
+   "hold20_mask_ap50": 0.7827391985452026,
+   "hold20_mask_ap50_pct": 78.27391985452026,
+   "elapsed_s": 85.0
+  }
+ }
+}

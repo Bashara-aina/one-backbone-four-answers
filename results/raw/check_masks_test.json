@@ -1,0 +1,156 @@
+{
+ "mode": "test",
+ "limit": 0,
+ "summary_mean_sd": {
+  "run1": {
+   "box_ap": [
+    26.13,
+    0.39
+   ],
+   "box_ap50": [
+    51.89,
+    0.62
+   ],
+   "mask_old_rule_1920px_ap": [
+    9.17,
+    0.13
+   ],
+   "mask_old_rule_1920px_ap50": [
+    27.06,
+    0.52
+   ],
+   "mask_fixed_rule_1920px_ap": [
+    20.39,
+    0.3
+   ],
+   "mask_fixed_rule_1920px_ap50": [
+    42.8,
+    0.77
+   ]
+  },
+  "run2": {
+   "box_ap": [
+    25.95,
+    null
+   ],
+   "box_ap50": [
+    50.42,
+    null
+   ],
+   "mask_old_rule_1920px_ap": [
+    9.07,
+    null
+   ],
+   "mask_old_rule_1920px_ap50": [
+    26.4,
+    null
+   ],
+   "mask_fixed_rule_1920px_ap": [
+    20.01,
+    null
+   ],
+   "mask_fixed_rule_1920px_ap50": [
+    41.06,
+    null
+   ]
+  }
+ },
+ "models": {
+  "run1_seed0": {
+   "box": {
+    "ap": 26.45,
+    "ap50": 52.53,
+    "ap75": 23.95,
+    "n_pred": 67764
+   },
+   "mask_probability_range": [
+    0.0,
+    1.0
+   ],
+   "mask_old_rule_1920px": {
+    "ap": 9.31,
+    "ap50": 27.51,
+    "ap75": 3.2,
+    "n_pred": 67764
+   },
+   "mask_fixed_rule_1920px": {
+    "ap": 20.67,
+    "ap50": 43.5,
+    "ap75": 19.15,
+    "n_pred": 67752
+   }
+  },
+  "run1_seed1": {
+   "box": {
+    "ap": 26.24,
+    "ap50": 51.83,
+    "ap75": 24.18,
+    "n_pred": 62785
+   },
+   "mask_probability_range": [
+    0.0,
+    1.0
+   ],
+   "mask_old_rule_1920px": {
+    "ap": 9.05,
+    "ap50": 27.18,
+    "ap75": 2.86,
+    "n_pred": 62785
+   },
+   "mask_fixed_rule_1920px": {
+    "ap": 20.41,
+    "ap50": 42.91,
+    "ap75": 18.91,
+    "n_pred": 62778
+   }
+  },
+  "run1_seed2": {
+   "box": {
+    "ap": 25.7,
+    "ap50": 51.3,
+    "ap75": 23.65,
+    "n_pred": 66492
+   },
+   "mask_probability_range": [
+    0.0,
+    1.0
+   ],
+   "mask_old_rule_1920px": {
+    "ap": 9.14,
+    "ap50": 26.49,
+    "ap75": 3.17,
+    "n_pred": 66492
+   },
+   "mask_fixed_rule_1920px": {
+    "ap": 20.08,
+    "ap50": 41.98,
+    "ap75": 18.85,
+    "n_pred": 66474
+   }
+  },
+  "run2": {
+   "box": {
+    "ap": 25.95,
+    "ap50": 50.42,
+    "ap75": 24.35,
+    "n_pred": 62285
+   },
+   "mask_probability_range": [
+    0.0,
+    1.0
+   ],
+   "mask_old_rule_1920px": {
+    "ap": 9.07,
+    "ap50": 26.4,
+    "ap75": 3.58,
+    "n_pred": 62285
+   },
+   "mask_fixed_rule_1920px": {
+    "ap": 20.01,
+    "ap50": 41.06,
+    "ap75": 19.23,
+    "n_pred": 62273
+   }
+  }
+ }
+}

@@ -16,6 +16,7 @@ import argparse
 import csv
 import json
 import statistics as st
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -28,7 +29,7 @@ PAPER_TABLE2 = {
     "final_model": {
         "activity_top1_pct": "65.5 [62.2, 68.7]",
         "box_ap": "26.1 ± 0.4",
-        "mask_ap": "9.2 ± 0.1",
+        "mask_ap": "20.4 ± 0.3",
         "pose_px": "60.3 ± 1.2",
         "params_m": "61.4",
         "memory_mb": "627 / 495",
@@ -45,7 +46,7 @@ PAPER_TABLE2 = {
     "separate_224px": {
         "activity_top1_pct": "63.0, 62.3",
         "box_ap": "35.1, 37.4",
-        "mask_ap": "47.3, 47.3 (held-out only)",
+        "mask_ap": "35.1, 35.2 (held-out only)",
         "pose_px": "44.2 ± 2.3",
         "params_m": "143.0",
         "memory_mb": "984 / 857",
@@ -63,7 +64,7 @@ PAPER_TABLE2 = {
         "end_to_end_ms": "511 / 434",
     },
     "constant": {"activity_top1_pct": "40.7", "box_ap": "0.0", "mask_ap": "–", "pose_px": "171.5"},
-    "second_run": {"activity_top1_pct": "64.5", "box_ap": "25.9", "mask_ap": "9.1", "pose_px": "51.1"},
+    "second_run": {"activity_top1_pct": "64.5", "box_ap": "25.9", "mask_ap": "20.0", "pose_px": "51.1"},
 }
 
 PAPER_TABLE3 = {
@@ -86,7 +87,7 @@ PAPER_TABLE3 = {
         "pose_px_test": "60.3",
     },
     "new_head_coarsest_only": {
-        "box_ap_holdout_pct": "6.6, 6.1",
+        "box_ap_holdout_pct": "6.6, 6.0",
         "box_ap_test_pct": "1.7",
         "pose_px_holdout": "64.7",
         "pose_px_test": "–",
@@ -133,7 +134,7 @@ PAPER_TEXT = {
     "step_head_own_training_f1": "0.21, 0.24",
 }
 
-MISSING = {
+PAPER_TEXT_EXTRA = {
     "other_backbones_activity_only_pct": "25.6 and 26.3",
     "other_backbone_kinetics_only_pct": "25.0 ± 0.8",
 }
@@ -150,7 +151,9 @@ def mean_sd(values: list[float], prec: int = 1) -> str:
 
 
 def pair(a: float, b: float, nd: int = 1) -> str:
-    return f"{a:.{nd}f}, {b:.{nd}f}"
+    """Round half up, as the paper does on the saved decimal values."""
+    q = Decimal(1).scaleb(-nd)
+    return f"{Decimal(str(a)).quantize(q, rounding=ROUND_HALF_UP)}, {Decimal(str(b)).quantize(q, rounding=ROUND_HALF_UP)}"
 
 
 def ni(x: float) -> str:
@@ -288,7 +291,41 @@ def build_tables(ik: dict, held: dict, ind: dict) -> dict:
             ind["step_head_own_training_recordings"]["s2"]["f1"],
             2,
         ),
+        "other_backbones_activity_only_pct": " and ".join(
+            f"{100 * jload(f'other_backbone_activity_only_seed{s}.json')['box']['ap']:.1f}" for s in (0, 2)
+        ),
+        "other_backbone_kinetics_only_pct": "{} ± {}".format(
+            *(
+                f"{v:.1f}"
+                for v in (
+                    st.mean(
+                        [
+                            100 * jload(f"other_backbone_kinetics_only_seed{s}.json")["box"]["ap"]
+                            for s in (0, 1, 2)
+                        ]
+                    ),
+                    st.stdev(
+                        [
+                            100 * jload(f"other_backbone_kinetics_only_seed{s}.json")["box"]["ap"]
+                            for s in (0, 1, 2)
+                        ]
+                    ),
+                )
+            )
+        ),
     }
+    # Mask AP values from the corrected mask rule, read from the rescore JSON files when present.
+    mt = RAW / "check_masks_test.json"
+    if mt.exists():
+        md = jload("check_masks_test.json")
+        run1 = [md["models"][f"run1_seed{s}"]["mask_fixed_rule_1920px"]["ap"] for s in (0, 1, 2)]
+        t2["final_model"]["mask_ap"] = f"{round(st.mean(run1), 1):.1f} ± {round(st.stdev(run1), 1):.1f}"
+        t2["second_run"]["mask_ap"] = f"{md['models']['run2']['mask_fixed_rule_1920px']['ap']:.1f}"
+    mh = RAW / "check_masks_heldout.json"
+    if mh.exists():
+        hd = jload("check_masks_heldout.json")
+        sep = [hd["models"][f"separate_224px_seed{s}"]["mask_fixed_rule_1920px"]["ap"] for s in (0, 2)]
+        t2["separate_224px"]["mask_ap"] = pair(*sep) + " (held-out only)"
     return {"table2": t2, "table3": t3, "table4": t4, "text": txt}
 
 
@@ -344,13 +381,20 @@ def write_table4(path: Path, t4: dict) -> None:
 
 def write_figure_data(path: Path, ik: dict) -> None:
     d, p, t = ik["detection"], ik["pose"], ik["timing"]
+    mask_shared = st.mean(d["final_model_mask_ap_pct"])
+    mr = RAW / "check_masks_test.json"
+    if mr.exists():
+        md = jload("check_masks_test.json")
+        mask_shared = st.mean(
+            md["models"][f"run1_seed{s}"]["mask_fixed_rule_1920px"]["ap"] for s in (0, 1, 2)
+        )
     rows = [
         (
             "shared_new_heads",
             t["final_fp32_e2e_median_ms"],
             ik["activity"]["final_model_top1_pct"],
             st.mean(d["final_model_box_ap_pct"]),
-            st.mean(d["final_model_mask_ap_pct"]),
+            mask_shared,
             st.mean(p["final_model_px"]),
         ),
         (
@@ -412,9 +456,8 @@ def main() -> int:
     compare(got["table3"], PAPER_TABLE3, "table3", errors)
     compare(got["table4"], PAPER_TABLE4, "table4", errors)
     compare(got["text"], PAPER_TEXT, "text", errors)
+    compare(got["text"], PAPER_TEXT_EXTRA, "text", errors)
     print()
-    for k, v in MISSING.items():
-        print(f"MISSING {k}: paper={v!r} (no result file)")
     if errors:
         print(f"\n{len(errors)} value(s) differ from the paper: {errors}")
         return 1

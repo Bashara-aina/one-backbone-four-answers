@@ -536,6 +536,11 @@ def evaluate_pose_head_alone(
     return _pose_metrics_from_xy(xys, gts)
 
 
+def mask_from_prob(prob: np.ndarray) -> np.ndarray:
+    """Binary mask from torchvision mask probabilities, which already lie in [0, 1]."""
+    return (prob > 0.5).astype(np.uint8)
+
+
 def _tv_out_to_res(out, iid: int, want_masks: bool = True):
     """Convert one torchvision detection output dict to COCO bbox/segm prediction dicts."""
     boxes = out["boxes"].cpu().numpy()
@@ -565,7 +570,7 @@ def _tv_out_to_res(out, iid: int, want_masks: bool = True):
             }
         )
         if want_masks and masks is not None:
-            mm = ((1.0 / (1.0 + np.exp(-masks[j][0]))) > 0.5).astype(np.uint8)
+            mm = mask_from_prob(masks[j][0])
             if mm.sum() == 0:
                 continue
             mask_res.append(
@@ -615,7 +620,7 @@ def _new_det_res(model, trunk, root: str, keyframes, ids, device, want_masks=Tru
                 }
             )
             if want_masks and masks is not None:
-                mm = ((1.0 / (1.0 + np.exp(-masks[j][0]))) > 0.5).astype(np.uint8)
+                mm = mask_from_prob(masks[j][0])
                 if mm.sum() == 0:
                     continue
                 mask_res.append(
@@ -656,7 +661,13 @@ def evaluate_detection_new(
 def evaluate_detection_joint(
     model, root: str, keyframes: Sequence[Tuple[str, int]], population: str = "test", device: str = "cuda:0"
 ) -> dict:
-    """Original cascade detection head on the joint model."""
+    """Original cascade detection head on the joint model.
+
+    Note: this decoder reads channel c as class c and averages the box over all 16 anchor
+    slots. The joint training loss (detection loss v1) writes the class into channel 1..7
+    and the box into the first anchor slot only, so this decoder does not fit the loss that
+    trained the head. The saved 0.0 AP is the value this decoder gives.
+    """
     ann_rel = TEST_JSON_REL if population == "test" else TRAIN_JSON_REL
     ann_path = f"{root}/{ann_rel}"
     _, key_to_id, _ = _ann_map(ann_path)
@@ -684,6 +695,7 @@ def evaluate_detection_joint(
 
 
 def _frame_tensor_224(root: str, rec: str, kf: int) -> torch.Tensor:
+    # Known issue 9: torchvision normalises the input again, so 224 px images are normalised twice.
     p = f"{root}/ANU_ikea_dataset_frames/{rec}/dev3/images/{kf:06d}.jpg"
     img = Image.open(p).convert("RGB").resize((SIZE, SIZE), Image.BILINEAR)
     arr = (
@@ -735,7 +747,7 @@ def evaluate_detection_separate_224(
                     "score": float(out["scores"][j]),
                 }
             )
-            mm = ((1.0 / (1.0 + np.exp(-out["masks"][j][0].cpu().numpy()))) > 0.5).astype(np.uint8)
+            mm = mask_from_prob(out["masks"][j][0].cpu().numpy())
             if mm.sum() == 0:
                 continue
             mask_res.append(
