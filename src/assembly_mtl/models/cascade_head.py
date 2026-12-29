@@ -161,6 +161,8 @@ class IkeaCascadeDetHead(nn.Module):
                     prev_reg = prior_offset[level_name]
                     B, C, Hh, Ww = prev_reg.shape
                     # Reshape to [B, 4, A, H, W] and mean over anchors -> [B, 4, H, W].
+                    # Known issue 7: this reshape does not match the box channel layout; one
+                    # batch normalization in _StageHead serves all four feature levels.
                     prev_reg_4 = prev_reg.view(B, 4, self.num_anchors, Hh, Ww).mean(dim=2)
                     stage_in = torch.cat([feat, prev_reg_4], dim=1)
                 else:

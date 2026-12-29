@@ -20,7 +20,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from .s16_saver import save_checkpoint, prune_checkpoints, load_rng
+from .checkpointing import save_checkpoint, prune_checkpoints, load_rng
 from ..models.ikea_mtl_model import IkeaMtlModel
 from ..data.ikea_dataset import IkeaMtlDataset, ikea_collate
 from ..losses.ikea_losses import (
@@ -230,11 +230,9 @@ def train_one_step(
         else:
             l_det = _nan_safe("det", det_loss(out["detection"], batch))
         l_pose = _nan_safe("pose", pose_loss_dispatch(out["pose_2d"], pose_gt))
-        # v7: --mtl-loss fixed bypasses Kendall and uses manual weights. This
-        # was added because v21 DET/POSE losses hit a near-zero floor under
-        # Kendall (log_sigma → -1.6 → σ⁻² ≈ 15×, but underlying gradient is
-        # still tiny). Fixed weights give DET/SEG/POSE proper gradient
-        # magnitude. Default 'kendall' preserves v6.4 ship behavior.
+        # Fixed task weights bypass the Kendall uncertainty weighting. They were
+        # added because the detection and pose losses stayed near zero under
+        # Kendall; the default remains Kendall.
         if mtl_loss == "fixed":
             loss = w_act * l_act + w_seg * l_seg + w_det * l_det + w_pose * l_pose
         else:
@@ -327,10 +325,8 @@ def main():
         help="Weight applied to POSE loss when uncertainty was built with 3 tasks "
         "(back-compat path). Default 0.5; ignored when 4-task uncertainty is active.",
     )
-    # v7: --mtl-loss lets us bypass Kendall and use fixed weights. Default
-    # 'kendall' preserves v6.4 ship behavior. 'fixed' uses --w-act, --w-seg,
-    # --w-det, --w-pose as explicit per-task coefficients, recommended for
-    # resuming v21 with heads that had near-zero loss (DET/POSE).
+    # --mtl-loss selects Kendall uncertainty weighting (default) or fixed
+    # per-task weights from --w-act, --w-seg, --w-det and --w-pose.
     p.add_argument(
         "--mtl-loss",
         choices=["kendall", "fixed"],

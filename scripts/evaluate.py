@@ -52,7 +52,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument(
         "--task",
-        choices=["activity", "detection_masks", "pose", "steps", "direction", "constant"],
+        choices=["activity", "detection_masks", "pose", "constant"],
         required=True,
     )
     ap.add_argument(
@@ -68,7 +68,8 @@ def main() -> int:
             "constant",
         ],
     )
-    ap.add_argument("--population", choices=["test", "heldout", "train_1182"], default="test")
+    ap.add_argument("--population", choices=["test", "heldout"], default="test")
+    ap.add_argument("--constant-kind", choices=["activity", "detection_masks", "pose"], default="activity")
     ap.add_argument("--checkpoint", default="", help="model checkpoint (joint, activity-only, head)")
     ap.add_argument("--trunk-checkpoint", default="", help="frozen backbone checkpoint for head tests")
     ap.add_argument("--head-checkpoint", default="", help="new-head checkpoint")
@@ -183,10 +184,6 @@ def main() -> int:
             res = E.constant_detection(root)
         else:
             res = E.constant_pose(root, str(splits / "ikea_heldout_recordings.txt"), a.population)
-    else:
-        raise NotImplementedError(
-            f"task {a.task!r} ({a.model}) is not included in this version; see the README table"
-        )
     res["population"] = a.population
     res["elapsed_s"] = round(time.time() - t0, 1)
     res["task"] = a.task

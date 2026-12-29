@@ -1,5 +1,5 @@
 """Activity-only trainer: the joint-model recipe with the other task weights zeroed: phase 1 = 15k steps, Kendall, ACT term only; phase 2 = 10k steps, fixed w_act=1.
-Same 254 recordings, bs, bf16, floor-of-mean label (ikea_train.act_loss), S16 saver.
+Same 254 recordings, bs, bf16, floor-of-mean label (ikea_train.act_loss), checkpointing as in the joint trainer.
 """
 
 import os
@@ -12,7 +12,7 @@ from ..models.ikea_mtl_model import IkeaMtlModel
 from ..data.ikea_dataset import IkeaMtlDataset, ikea_collate
 from .ikea_joint import act_loss, cosine_warmup_lr, _nan_safe
 from torch.utils.data import DataLoader
-from .s16_saver import save_checkpoint, prune_checkpoints
+from .checkpointing import save_checkpoint, prune_checkpoints
 
 
 class ActUncertainty(torch.nn.Module):

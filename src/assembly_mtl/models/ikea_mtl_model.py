@@ -1,8 +1,10 @@
 """IKEA ASM multi-task model with a shared MViTv2-S backbone.
 
-The model combines an MViTv2-S backbone, a BiFPN neck and four task heads: activity
-classification from the class token, a three-stage cascade part detector, mask
-refinement on the P5 feature map, and HRNet pose heatmaps on P5.
+The original joint model combines an MViTv2-S backbone, a BiFPN neck and four task
+heads: activity classification from the class token, a three-stage cascade part
+detector, mask refinement on the P5 feature map, and HRNet pose heatmaps on P5.
+The final model replaces the detection/mask and pose heads with heads that read the
+backbone taps directly and does not use the neck.
 """
 
 from __future__ import annotations
@@ -34,12 +36,12 @@ DET_NUM_ANCHORS = 16
 
 
 # ============================================================================
-# Backbone + FPN, re-imported from IndustReal MTL model (same architecture)
+# Backbone and FPN
 # ============================================================================
 
 
 class MViTFeaturePyramid(nn.Module):
-    """MViTv2-S backbone with FPN hooks (identical to IndustReal MTL)."""
+    """MViTv2-S backbone with FPN hooks."""
 
     def __init__(self, backbone_ckpt: Optional[str] = None):
         super().__init__()
@@ -89,8 +91,10 @@ class MViTFeaturePyramid(nn.Module):
 
 
 class LightweightFPN(nn.Module):
-    """BiFPN, top-down + bottom-up with EfficientDet-style weighted fusion.
-    Identical topology to IndustReal MTL (4 levels, 256 channels out)."""
+    """BiFPN, top-down + bottom-up with EfficientDet-style weighted fusion (4 levels, 256 channels out).
+
+    Known issue 8: no normalization layers; the output values reach 1e9 to 1e12 on IKEA ASM.
+    """
 
     def __init__(self, in_channels: Dict[str, int], out_channels: int = 256):
         super().__init__()

@@ -404,6 +404,7 @@ class IkeaMtlDataset(Dataset):
                 kp = person.get("pose_keypoints_2d") or []
                 if len(kp) >= 51:
                     arr = np.array(kp, dtype=np.float32).reshape(-1, 3)
+                    # Known issue 3: the height is divided by 1920 instead of 1080 (0.5625 of the true scale).
                     coords = arr[:, :2] / 1920.0  # normalize x,y to [0,1]
                     vis = (arr[:, 2] > 0.1).astype(np.float32)[:, None]
                     return torch.from_numpy(coords * vis)

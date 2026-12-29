@@ -235,16 +235,11 @@ def train_head(
     tr, ho = feature_index(cache_dir, holdout_file, f"{root}/{TRAIN_JSON_REL}")
     if limit:
         tr = tr[:limit]
-    anns = (
-        load_annotations(root)
-        if kind in ("det_mask", "det_mask_coarsest", "neck_det_mask", "dense_detection")
-        else None
-    )
+    anns = load_annotations(root) if kind in ("det_mask", "det_mask_coarsest", "neck_det_mask") else None
     ds_kind = {
         "det_mask": "det",
         "det_mask_coarsest": "det",
         "neck_det_mask": "neck_det",
-        "dense_detection": "det",
         "pose": "taps",
         "pose_coarsest": "taps",
         "pose_hrnet_coarsest": "p5",
@@ -269,15 +264,13 @@ def train_head(
         dataset, batch_size=batch_size, shuffle=True, num_workers=workers, collate_fn=collate
     )
 
-    if kind in ("det_mask", "det_mask_coarsest", "neck_det_mask", "dense_detection"):
+    if kind in ("det_mask", "det_mask_coarsest", "neck_det_mask"):
         if kind == "det_mask":
             model = make_new_det_mask_model(seed).to(device)
         elif kind == "det_mask_coarsest":
             model = make_coarsest_det_mask_model(seed).to(device)
-        elif kind == "neck_det_mask":
-            model = build_mask_rcnn_head(seed).to(device)
         else:
-            raise NotImplementedError("dense_detection head training is not included in this version")
+            model = build_mask_rcnn_head(seed).to(device)
         opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=lr, weight_decay=wd)
         sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs)
         for ep in range(epochs):

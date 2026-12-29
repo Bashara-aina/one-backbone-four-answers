@@ -3,8 +3,7 @@
 
 Supported heads are new detection/mask (all levels or coarsest only), new pose (all
 levels or coarsest only), original HRNet pose head on the coarsest tap, the neck
-heads, and the wrong-pose-label check. Dense detection head training is not included.
-Each head has a configuration in configs/.
+heads, and the wrong-pose-label check. Each head has a configuration in configs/.
 
 Inputs: --features DIR written by scripts/extract_features.py; the dataset folder for
 annotation targets; splits for the held-out recordings.
@@ -30,7 +29,6 @@ HEADS = (
     "det_mask_coarsest",
     "pose",
     "pose_coarsest",
-    "dense_detection",
     "pose_hrnet_coarsest",
     "neck_det_mask",
     "wrong_pose_labels",

@@ -1,5 +1,6 @@
-"""S16 saver: model + optimizer + scheduler + step + RNG; tmp file then rename; keep last 3 + 15k + final.
-Used by the IKEA ASM joint and activity-only trainers and the IndustReal joint trainer."""
+"""Checkpoint files: model, optimizer, scheduler, step and RNG; written to a temporary
+file and renamed. The last three steps and the named steps are kept.
+Used by the IKEA ASM joint and activity-only trainers."""
 
 import os
 import random

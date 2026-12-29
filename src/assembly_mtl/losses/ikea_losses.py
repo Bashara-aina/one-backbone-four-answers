@@ -149,10 +149,12 @@ def pose_loss_hrnet(
 def act_loss_ce(logits: torch.Tensor, labels: torch.Tensor) -> torch.Tensor:
     """CE on per-clip activity logits. labels: [B] int64 (use majority vote)."""
     if labels.dim() == 2:
+        # Known issue 1: mean of the per-frame class numbers, rounded down (10.7% of top-view clips wrong).
         labels = labels.float().mean(dim=1).long().clamp(0, logits.size(-1) - 1)
     return F.cross_entropy(logits, labels)
 
 
+# Known issue 4: the original segmentation head is trained on the 33 activity classes and gives no part masks.
 def seg_loss_dense(logits: torch.Tensor, labels: torch.Tensor) -> torch.Tensor:
     """CE on per-spatial-bin seg logits, spatially-pooled -> per-frame prediction.
 
@@ -197,6 +199,7 @@ def det_loss_pos_anchors(det_outputs: dict, batch: dict, img_size: int = 224) ->
         Bc, Cc, Hc, Wc = cls.shape
         tg_cls = torch.zeros_like(cls)
         tg_box = torch.zeros_like(reg)
+        # Known issue 2: a clip without a box (67% of training clips) counts as background at every anchor.
         for i in range(B):
             boxes = det_b[i]
             labels = det_l[i]
@@ -217,6 +220,7 @@ def det_loss_pos_anchors(det_outputs: dict, batch: dict, img_size: int = 224) ->
                 gy = max(0, min(Hc - 1, gy))
                 lbl = max(0, min(Cc - 1, int(labels[j].item())))  # 1..7 in [0,7]
                 tg_cls[i, lbl, gy, gx] = 1.0
+                # Known issue 5: box target in anchor slot 0 only, error averaged over all cells.
                 tg_box[i, 0:4, gy, gx] = torch.tensor([cx[j], cy[j], w[j], h[j]])
         cls_total = cls_total + F.binary_cross_entropy_with_logits(cls, tg_cls)
         box_total = box_total + F.l1_loss(reg, tg_box, reduction="sum") / max(1, reg.numel())
