@@ -37,7 +37,7 @@ python3 scripts/prepare_data.py --ikea-root data/ikea_asm_dataset_public \
 
 ## Reproduce
 
-`python3 scripts/make_tables.py` rebuilds the CSV tables and the data for Fig. 2 on CPU without the dataset or a GPU. It compares every printed value with the paper after rounding and exits with status 0 when all match. `python3 results/figures/accuracy_vs_time.py` redraws Fig. 2.
+`python3 scripts/make_tables.py` rebuilds the CSV tables and the data for the accuracy figure on CPU without the dataset or a GPU. It compares every printed value with the paper after rounding and exits with status 0 when all match. `python3 results/figures/accuracy_vs_time.py` redraws `results/figures/accuracy_vs_time.pdf`; the paper's Fig. 2 is drawn from `results/figures/gap.tex` with the same table values. `results/raw/paper_extras.json` holds the remaining paper numbers not carried by the other raw files (Table III joint-training row and two cells, Table I IndustReal steps, the intervals, the held-out oracle AP, the pose-label shares, the frame counts, the stage-2 starting learning rate and the three timing sessions); `scripts/make_tables.py` reads and checks them. `results/tables/table1_training.csv` lists the training settings of Table I.
 
 The main commands are listed below. `python3 scripts/evaluate.py --help`, `scripts/train_head.py --help` and `scripts/train_joint.py --help` give the remaining options.
 

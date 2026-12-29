@@ -1,0 +1,74 @@
+{
+  "note": "Paper values not carried by the other raw files. Each entry was read from a saved measurement record or recomputed from one, on 30 Dec 2026.",
+  "table3_original_head_joint_training": {
+    "box_ap_test_pct": 0.0,
+    "pose_px_test": 248.75375366210938,
+    "source": "ikea_results.json (joint_model_box_ap_pct, joint_model_px)"
+  },
+  "table3_original_head_alone_test_box_ap_pct": {
+    "value": 0.00011662501005425931,
+    "source": "original-head-alone read with the corrected target layout (E8 real fix, seed 0)"
+  },
+  "table3_new_head_behind_neck_test_pose_px": {
+    "value": 792.8776245117188,
+    "source": "L1 pose head behind BiFPN neck, seed 0 test read, 3637 frames"
+  },
+  "table1_joint_industreal_steps": {
+    "value": 12413,
+    "source": "IndustReal retraining launch record (10 h budget, 2.9 s/step, capped at 10 epochs)"
+  },
+  "table2_activity_only_ci95": {
+    "run_1": [0.5918072454727188, 0.6666718497859835],
+    "run_2": [0.5849748914707272, 0.6609924098299579],
+    "source": "ST-ACT p2 s0 and s1, recording bootstrap, 10000 resamples, seed 0"
+  },
+  "table4_f1_ci95": {
+    "step_head_s0": [0.1082, 0.2371],
+    "step_head_s2": [0.1104, 0.2489],
+    "detections_s0": [0.3838, 0.5234],
+    "detections_s2": [0.3414, 0.4833],
+    "source": "percentile bootstrap over 32 recordings from the saved per-recording F1 values, 10000 resamples, seed 0"
+  },
+  "text_ground_truth_box_ap_100_heldout_labels": {
+    "value": 84.21,
+    "source": "v2 target encoding with the original four-level decoder, 100 held-out keyframes"
+  },
+  "text_pose_label_share_pseudo": {
+    "all_views": 0.8454,
+    "top_view": 0.767,
+    "source": "pose label counts over the training keyframes"
+  },
+  "text_pose_test_frames": {
+    "value": 3637,
+    "source": "pose test files over 117 test recordings"
+  },
+  "text_industreal_unlabeled_test_segments": {
+    "value": 58,
+    "source": "IndustReal test segments with aid == 0"
+  },
+  "text_step_head_training_frames": {
+    "annotated_frames": 26322,
+    "all_frames": 169036,
+    "share": 0.15571509039560661,
+    "source": "annotated frames of the 36 training recordings over all training and test frames"
+  },
+  "text_second_stage_start_lr": {
+    "value": 8.44e-05,
+    "source": "learning rate logged at step 15000 of the cosine stage 2"
+  },
+  "timing_session_medians_ms": {
+    "S1p_fp32_e2e": [322.8, 326.1, 326.1],
+    "S1p_fp16_e2e": [301.0, 302.7, 301.0],
+    "S2p224_fp32_e2e": [364.8, 366.8, 364.3],
+    "S2p224_fp16_e2e": [332.4, 331.0, 345.5],
+    "image_read_median": 249.7,
+    "source": "three timing sessions, 200 clips each, batch 1, RTX 3060"
+  },
+  "training_time_hours": {
+    "joint_two_stages": 21.2,
+    "pose_head_l2_seed0": 3.32,
+    "det_mask_head_l2_seed0": 1.78,
+    "original_head_alone_fix_seed0": 3.19,
+    "source": "wall time of the logged runs"
+  }
+}

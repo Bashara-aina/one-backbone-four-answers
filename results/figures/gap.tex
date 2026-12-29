@@ -1,0 +1,55 @@
+% Fig. 2: where the accuracy is lost (IKEA ASM). Values are those of Table II.
+% Build: pdflatex gap.tex  (standalone; makes gap.pdf)
+\documentclass[border=1pt]{standalone}
+\usepackage{times}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{1E2A33}
+\definecolor{ours}{HTML}{C8690A}
+\definecolor{sep}{HTML}{2F6690}
+\definecolor{old}{HTML}{5F5F5F}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\rmfamily\fontsize{8}{9.2}\selectfont,text=ink,
+  ax/.style={draw=ink!70,line width=0.5pt},
+  gap/.style={draw=ink!85,line width=0.6pt,|-|},
+  lab/.style={align=center,inner sep=1pt}]
+\path (0,-112) rectangle (250,66);
+% (a) boxes: 0..60 AP on 14..236 (3.7 pt per AP)
+\begin{scope}
+\node[anchor=west,inner sep=0] at (0,62) {\textbf{(a) Boxes:} box AP on the test set};
+\draw[ax] (14,0) -- (236,0);
+\foreach \v in {0,20,40,60} {\draw[ax] (14+3.7*\v,0) -- ++(0,-3); \node[lab,anchor=north] at (14+3.7*\v,-3) {\v};}
+\draw[old,line width=0.9pt] (14,9)++(-3,-3) -- ++(6,6) (14,9)++(-3,3) -- ++(6,-6);
+\draw[ours,line width=0.8pt,fill=white] (105.8,9) circle (2);\fill[ours] (110.6,9) circle (3.2);
+\draw[sep,fill=sep] (141.1,6.2) rectangle ++(5.6,5.6);
+\draw[sep,fill=sep] (149.6,6.2) rectangle ++(5.6,5.6);
+\draw[sep,line width=0.9pt,fill=white] (228.6,6) rectangle ++(6,6);
+\node[lab,text=old,anchor=south west] at (4,14) {constant\\box 0.0};
+\node[lab,text=ours!80!black,anchor=south] at (103,14) {\textbf{new head}\\\textbf{26.1}};
+\node[lab,text=sep,anchor=south] at (154,14) {separate, 224\,px\\35.1, 37.4};
+\node[lab,text=sep,anchor=south east] at (249,14) {separate, full\\size 58.8};
+\draw[gap] (14,40) -- node[lab,above,text height=6pt,text depth=1.5pt] {A: new head} (110.6,40);
+\draw[gap] (110.6,40) -- node[lab,above,text height=6pt,text depth=1.5pt] {B: gap} (148.2,40);
+\draw[gap] (148.2,40) -- node[lab,above,text height=6pt,text depth=1.5pt] {C: input size} (231.6,40);
+\end{scope}
+% (b) pose: 250..0 px on 14..236 (0.888 pt per px, reversed)
+\begin{scope}[yshift=-96pt]
+\node[anchor=west,inner sep=0] at (0,62) {\textbf{(b) Pose:} keypoint error in px (axis reversed, right is better)};
+\draw[ax] (14,0) -- (236,0);
+\foreach \v in {0,50,100,150,200,250} {\draw[ax] (236-0.888*\v,0) -- ++(0,-3); \node[lab,anchor=north] at (236-0.888*\v,-3) {\v};}
+\draw[old,line width=0.9pt,fill=white] (15.1,9) circle (3);
+\draw[old,line width=0.9pt] (83.7,9)++(-3,-3) -- ++(6,6) (83.7,9)++(-3,3) -- ++(6,-6);
+\fill[ours] (182.5,9) circle (3.2);\draw[ours,line width=0.8pt,fill=white] (190.6,9) circle (2);
+\draw[sep,fill=sep] (193.9,6.2) rectangle ++(5.6,5.6);
+\draw[sep,line width=0.9pt,fill=white] (221.5,6) rectangle ++(6,6);
+\node[lab,text=old,anchor=south west] at (4,14) {original\\head 248.8};
+\node[lab,text=old,anchor=south] at (84,14) {constant\\pose 171.5};
+\node[lab,text=ours!80!black,anchor=south] at (156,14) {\textbf{new head}\\\textbf{60.3}};
+\node[lab,text=sep,anchor=south] at (200,14) {224\,px\\44.2};
+\node[lab,text=sep,anchor=south] at (230,14) {full size\\12.9};
+\draw[gap] (15.1,40) -- node[lab,above,text height=6pt,text depth=1.5pt] {A} (182.5,40);
+\draw[gap] (182.5,40) -- node[lab,above,text height=6pt,text depth=1.5pt] {B} (196.7,40);
+\draw[gap] (196.7,40) -- node[lab,above,text height=6pt,text depth=1.5pt] {C} (224.5,40);
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -68,9 +68,15 @@ PAPER_TABLE2 = {
 }
 
 PAPER_TABLE3 = {
+    "original_head_joint_training": {
+        "box_ap_holdout_pct": "–",
+        "box_ap_test_pct": "0.0",
+        "pose_px_holdout": "–",
+        "pose_px_test": "248.8",
+    },
     "original_head_alone": {
         "box_ap_holdout_pct": "1.3, 1.7",
-        "box_ap_test_pct": "–",
+        "box_ap_test_pct": "0.0",
         "pose_px_holdout": "68.2 ± 0.8",
         "pose_px_test": "–",
     },
@@ -96,7 +102,7 @@ PAPER_TABLE3 = {
         "box_ap_holdout_pct": "0.0",
         "box_ap_test_pct": "0.0",
         "pose_px_holdout": "371",
-        "pose_px_test": "–",
+        "pose_px_test": "793",
     },
     "constant": {
         "box_ap_holdout_pct": "–",
@@ -137,6 +143,18 @@ PAPER_TEXT = {
 PAPER_TEXT_EXTRA = {
     "other_backbones_activity_only_pct": "25.6 and 26.3",
     "other_backbone_kinetics_only_pct": "25.0 ± 0.8",
+    "oracle_ground_truth_ap_100_heldout": "84.2",
+    "pose_label_share_top_view_pct": "76.7",
+    "pose_test_frames": "3637",
+    "industreal_unlabeled_segments": "58",
+    "industreal_joint_steps": "12413",
+    "stage2_start_lr_e4": "0.84",
+    "activity_only_ci95_run_1": "59.2, 66.7",
+    "activity_only_ci95_run_2": "58.5, 66.1",
+    "f1_ci95_step_head_s0": "0.11, 0.24",
+    "f1_ci95_step_head_s2": "0.11, 0.25",
+    "f1_ci95_detections_s0": "0.38, 0.52",
+    "f1_ci95_detections_s2": "0.34, 0.48",
 }
 
 
@@ -215,10 +233,17 @@ def build_tables(ik: dict, held: dict, ind: dict) -> dict:
         },
     }
     oa = held["original_head_alone"]
+    ex = jload("paper_extras.json")
     t3 = {
+        "original_head_joint_training": {
+            "box_ap_holdout_pct": "–",
+            "box_ap_test_pct": f"{ex['table3_original_head_joint_training']['box_ap_test_pct']:.1f}",
+            "pose_px_holdout": "–",
+            "pose_px_test": f"{ex['table3_original_head_joint_training']['pose_px_test']:.1f}",
+        },
         "original_head_alone": {
             "box_ap_holdout_pct": pair(*oa["box_ap_holdout_pct"], 1),
-            "box_ap_test_pct": "–",
+            "box_ap_test_pct": f"{ex['table3_original_head_alone_test_box_ap_pct']['value']:.1f}",
             "pose_px_holdout": mean_sd(oa["pose_px_holdout"]),
             "pose_px_test": "–",
         },
@@ -244,7 +269,7 @@ def build_tables(ik: dict, held: dict, ind: dict) -> dict:
             "box_ap_holdout_pct": f"{held['neck_head']['box_ap_holdout_pct']:.1f}",
             "box_ap_test_pct": f"{held['neck_head']['box_ap_test_pct']:.1f}",
             "pose_px_holdout": f"{round(st.mean(held['neck_head']['pose_px_holdout']))}",
-            "pose_px_test": "–",
+            "pose_px_test": f"{round(ex['table3_new_head_behind_neck_test_pose_px']['value'])}",
         },
         "constant": {
             "box_ap_holdout_pct": "–",
@@ -291,6 +316,22 @@ def build_tables(ik: dict, held: dict, ind: dict) -> dict:
             ind["step_head_own_training_recordings"]["s2"]["f1"],
             2,
         ),
+        "oracle_ground_truth_ap_100_heldout": f"{ex['text_ground_truth_box_ap_100_heldout_labels']['value']:.1f}",
+        "pose_label_share_top_view_pct": f"{100 * ex['text_pose_label_share_pseudo']['top_view']:.1f}",
+        "pose_test_frames": str(ex["text_pose_test_frames"]["value"]),
+        "industreal_unlabeled_segments": str(ex["text_industreal_unlabeled_test_segments"]["value"]),
+        "industreal_joint_steps": str(ex["table1_joint_industreal_steps"]["value"]),
+        "stage2_start_lr_e4": f"{ex['text_second_stage_start_lr']['value'] * 1e4:.2f}",
+        "activity_only_ci95_run_1": ", ".join(
+            f"{100 * v:.1f}" for v in ex["table2_activity_only_ci95"]["run_1"]
+        ),
+        "activity_only_ci95_run_2": ", ".join(
+            f"{100 * v:.1f}" for v in ex["table2_activity_only_ci95"]["run_2"]
+        ),
+        "f1_ci95_step_head_s0": ", ".join(f"{v:.2f}" for v in ex["table4_f1_ci95"]["step_head_s0"]),
+        "f1_ci95_step_head_s2": ", ".join(f"{v:.2f}" for v in ex["table4_f1_ci95"]["step_head_s2"]),
+        "f1_ci95_detections_s0": ", ".join(f"{v:.2f}" for v in ex["table4_f1_ci95"]["detections_s0"]),
+        "f1_ci95_detections_s2": ", ".join(f"{v:.2f}" for v in ex["table4_f1_ci95"]["detections_s2"]),
         "other_backbones_activity_only_pct": " and ".join(
             f"{100 * jload(f'other_backbone_activity_only_seed{s}.json')['box']['ap']:.1f}" for s in (0, 2)
         ),
