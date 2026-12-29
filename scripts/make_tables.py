@@ -149,6 +149,7 @@ PAPER_TEXT_EXTRA = {
     "industreal_unlabeled_segments": "58",
     "industreal_joint_steps": "12413",
     "stage2_start_lr_e4": "0.84",
+    "validation_label_f1": "0.86",
     "activity_only_ci95_run_1": "59.2, 66.7",
     "activity_only_ci95_run_2": "58.5, 66.1",
     "f1_ci95_step_head_s0": "0.11, 0.24",
@@ -322,6 +323,7 @@ def build_tables(ik: dict, held: dict, ind: dict) -> dict:
         "industreal_unlabeled_segments": str(ex["text_industreal_unlabeled_test_segments"]["value"]),
         "industreal_joint_steps": str(ex["table1_joint_industreal_steps"]["value"]),
         "stage2_start_lr_e4": f"{ex['text_second_stage_start_lr']['value'] * 1e4:.2f}",
+        "validation_label_f1": f"{ex['text_validation_label_f1']['value']:.2f}",
         "activity_only_ci95_run_1": ", ".join(
             f"{100 * v:.1f}" for v in ex["table2_activity_only_ci95"]["run_1"]
         ),

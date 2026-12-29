@@ -56,6 +56,10 @@
     "value": 8.44e-05,
     "source": "learning rate logged at step 15000 of the cosine stage 2"
   },
+  "text_validation_label_f1": {
+    "value": 0.8628,
+    "source": "step scoring of reconstructed correct dense states on the 16 validation recordings"
+  },
   "timing_session_medians_ms": {
     "S1p_fp32_e2e": [322.8, 326.1, 326.1],
     "S1p_fp16_e2e": [301.0, 302.7, 301.0],
